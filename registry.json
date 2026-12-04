@@ -1,0 +1,282 @@
+{
+  "registry": "ozon-oxsm-skills",
+  "version": "0.1.2",
+  "updated": "2026-12-04",
+  "description": "Ozon / OXSM 运营技能库。scope 决定谁能装：public=任何人（自带 Ozon Key）；saas=需要 SPE 后端账号的客户（走 API KEY）。授权统一走环境变量 API KEY，不含任何生产库 / SSH / 自签令牌路径。",
+  "skills": [
+    {
+      "name": "ozon-api",
+      "scope": "public",
+      "summary": "Ozon 官方 API 全量目录（Seller 483 + Performance 48 端点）与查询工具 lookup_endpoint.py",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-api"
+      },
+      "requires": [],
+      "tags": [
+        "ozon",
+        "api",
+        "reference"
+      ],
+      "synced_from": "~/.agents/skills/ozon-api",
+      "synced_at": "2026-12-02 22:40:09",
+      "variant": "direct-key",
+      "related": [
+        {
+          "path": "~/ai-plan/octop-spe/ouxuan-octop/src/octop/infra/agents/experts/library/ozon-ops-expert/skills/ozon-api",
+          "variant": "oxsm-proxy",
+          "note": "octop-spe 专家库的 OXSM 代理版：走 SPE 策略代理 + consent 授权，用户无需 Ozon Key；本库是直连版（用户自带 OZON_CLIENT_ID/OZON_API_KEY）。两者同名不同实现，改动不要互串。"
+        }
+      ]
+    },
+    {
+      "name": "ozon-seller-api",
+      "scope": "public",
+      "summary": "Seller API 日常快捷入口：订单/商品/库存/财务/评分，统一 call.sh",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-seller-api"
+      },
+      "requires": [
+        "OZON_CLIENT_ID",
+        "OZON_API_KEY"
+      ],
+      "tags": [
+        "ozon",
+        "api",
+        "daily"
+      ],
+      "synced_from": "~/.agents/skills/ozon-seller-api",
+      "synced_at": "2026-12-02 22:40:09",
+      "variant": "direct-key",
+      "related": [
+        {
+          "path": "~/ai-plan/octop-spe/ouxuan-octop/src/octop/infra/agents/experts/library/ozon-ops-expert/skills/ozon-seller-api",
+          "variant": "oxsm-proxy",
+          "note": "octop-spe 专家库的 OXSM 代理版：走 SPE 策略代理 + consent 授权，用户无需 Ozon Key；本库是直连版（用户自带 OZON_CLIENT_ID/OZON_API_KEY）。两者同名不同实现，改动不要互串。"
+        }
+      ]
+    },
+    {
+      "name": "ozon-profit-ledger",
+      "scope": "public",
+      "summary": "Ozon 利润账本：拉签收订单、拆全成本、RUB→RMB 折算",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-profit-ledger"
+      },
+      "requires": [
+        "OZON_CLIENT_ID",
+        "OZON_API_KEY"
+      ],
+      "tags": [
+        "ozon",
+        "finance"
+      ],
+      "synced_from": "~/.agents/skills/ozon-profit-ledger",
+      "synced_at": "2026-12-02 22:40:09",
+      "variant": "direct-key",
+      "related": [
+        {
+          "path": "~/ai-plan/octop-spe/ouxuan-octop/src/octop/infra/agents/experts/library/ozon-ops-expert/skills/ozon-profit-ledger",
+          "variant": "oxsm-proxy",
+          "note": "octop-spe 专家库的 OXSM 代理版：走 SPE 策略代理 + consent 授权，用户无需 Ozon Key；本库是直连版（用户自带 OZON_CLIENT_ID/OZON_API_KEY）。两者同名不同实现，改动不要互串。"
+        }
+      ]
+    },
+    {
+      "name": "ozon-listing-gen",
+      "scope": "public",
+      "summary": "读 Excel 商品表生成多语 Listing（商品名/描述/SEO Tag/规格）",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-listing-gen"
+      },
+      "requires": [],
+      "tags": [
+        "ozon",
+        "listing",
+        "copywriting"
+      ],
+      "synced_from": "~/.agents/skills/ozon-listing-gen",
+      "synced_at": "2026-12-02 22:40:09",
+      "variant": "direct-key",
+      "related": [
+        {
+          "path": "~/ai-plan/octop-spe/ouxuan-octop/src/octop/infra/agents/experts/library/ozon-ops-expert/skills/ozon-listing-gen",
+          "variant": "oxsm-proxy",
+          "note": "octop-spe 专家库的 OXSM 代理版：走 SPE 策略代理 + consent 授权，用户无需 Ozon Key；本库是直连版（用户自带 OZON_CLIENT_ID/OZON_API_KEY）。两者同名不同实现，改动不要互串。"
+        }
+      ]
+    },
+    {
+      "name": "ozon-listing-fission",
+      "scope": "saas",
+      "summary": "把出过单的链接裂变成新链接（走 SPE 后端）",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-listing-fission"
+      },
+      "requires": [
+        "SPE_BASE_URL",
+        "SPE_TOKEN"
+      ],
+      "tags": [
+        "ozon",
+        "listing",
+        "spe"
+      ],
+      "synced_from": "/Users/mac/.agents/skills/ozon-listing-fission",
+      "synced_at": "2026-12-03 19:30:54"
+    },
+    {
+      "name": "ozon-frozen-card-color-fix",
+      "scope": "saas",
+      "summary": "修复「不出售/未创建」的冻结商品卡颜色（走 SPE 后端）",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-frozen-card-color-fix"
+      },
+      "requires": [
+        "SPE_BASE_URL",
+        "SPE_TOKEN"
+      ],
+      "tags": [
+        "ozon",
+        "spe",
+        "fix"
+      ],
+      "synced_from": "/Users/mac/.agents/skills/ozon-frozen-card-color-fix",
+      "synced_at": "2026-12-03 19:30:54"
+    },
+    {
+      "name": "watermarking-spe-products",
+      "scope": "saas",
+      "summary": "给租户下 Ozon 店铺商品图加水印（走 SPE 后端）",
+      "source": {
+        "type": "path",
+        "path": "skills/watermarking-spe-products"
+      },
+      "requires": [
+        "SPE_BASE_URL",
+        "SPE_TOKEN"
+      ],
+      "tags": [
+        "ozon",
+        "image",
+        "spe"
+      ],
+      "synced_from": "/Users/mac/.agents/skills/watermarking-spe-products",
+      "synced_at": "2026-12-03 19:30:54"
+    },
+    {
+      "name": "linkpix-ozon-image",
+      "scope": "public",
+      "summary": "青虎 AI 出 Ozon 商品图（白底/俄文卖点/场景/详情）— 第三方来源，MIT-0，保留署名",
+      "source": {
+        "type": "path",
+        "path": "skills/linkpix-ozon-image"
+      },
+      "requires": [
+        "QHKIT_TOKEN"
+      ],
+      "thirdParty": {
+        "author": "autoagc",
+        "license": "MIT-0",
+        "source": "clawhub.ai/autoagc/skills/linkpix-ozon-image"
+      },
+      "tags": [
+        "ozon",
+        "image",
+        "third-party"
+      ],
+      "synced_from": "~/.agents/skills/linkpix-ozon-image",
+      "synced_at": "2026-12-02 22:40:09"
+    },
+    {
+      "name": "1688-Product-to-Ozon",
+      "scope": "public",
+      "summary": "1688 商品铺货上架 Ozon（类目映射/属性转换/上传/库存）",
+      "source": {
+        "type": "path",
+        "path": "skills/1688-Product-to-Ozon"
+      },
+      "requires": [
+        "OZON_CLIENT_ID",
+        "OZON_API_KEY"
+      ],
+      "tags": [
+        "1688",
+        "ozon",
+        "listing"
+      ],
+      "synced_from": "~/.agents/skills/1688-distribution-ozon-list",
+      "synced_at": "2026-12-02 22:40:09"
+    },
+    {
+      "name": "1688-distribution-ozon-stock",
+      "scope": "public",
+      "summary": "Ozon 库存管理：查仓库、按 task_id/offer_id 批量设库存",
+      "source": {
+        "type": "path",
+        "path": "skills/1688-distribution-ozon-stock"
+      },
+      "requires": [
+        "OZON_CLIENT_ID",
+        "OZON_API_KEY"
+      ],
+      "tags": [
+        "1688",
+        "ozon",
+        "stock"
+      ],
+      "synced_from": "~/.agents/skills/1688-distribution-ozon-stock",
+      "synced_at": "2026-12-02 22:40:09"
+    },
+    {
+      "name": "ozon-price-ops",
+      "scope": "public",
+      "summary": "改 Ozon 售价/划线价/促销限制价(min_price)、系列价格体检、找低价商品，内置防价格冻结护栏（幂等/划线价风控/改价冷却）",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-price-ops"
+      },
+      "requires": [
+        "OZON_CLIENT_ID",
+        "OZON_API_KEY"
+      ],
+      "tags": [
+        "ozon",
+        "price",
+        "ops"
+      ],
+      "synced_from": "/Users/mac/ai-plan/SPE/.agents/skills/ozon-price-ops",
+      "synced_at": "2026-12-04 07:39:24",
+      "variant": "direct-key",
+      "sourceOfTruth": "~/ai-plan/SPE/.agents/skills/<name>（SPE 仓库是源，改完跑 ./install.sh sync 同步进本库）"
+    },
+    {
+      "name": "spe-product-image",
+      "scope": "saas",
+      "summary": "SPE 自家生图：1688/Ozon 链接或上传图直出套图、板块可选、AI 套图工坊、上架 Ozon",
+      "source": {
+        "type": "path",
+        "path": "skills/spe-product-image"
+      },
+      "requires": [
+        "SPE_BASE_URL",
+        "SPE_TOKEN"
+      ],
+      "tags": [
+        "ozon",
+        "image",
+        "spe",
+        "aigc"
+      ],
+      "synced_from": "~/ai-plan/SPE/.agents/skills/spe-product-image",
+      "synced_at": "2026-12-03 17:58:57",
+      "variant": "direct-key",
+      "sourceOfTruth": "~/ai-plan/SPE/.agents/skills/<name>（SPE 仓库是源，改完跑 ./install.sh sync 同步进本库）"
+    }
+  ]
+}

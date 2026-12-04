@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "attributes": [
+        {
+          "complex_id": 0,
+          "id": 4191,
+          "values": [{ "value": "<俄语商品简介：材质/功能/适用场景卖点文案>" }]
+        },
+        {
+          "complex_id": 0,
+          "id": 22390,
+          "values": [{ "value": "<1688商品itemId，同商品所有SKU相同；部分类目改用8292，以属性列表为准>" }]
+        },
+        {
+          "complex_id": 0,
+          "id": 9048,
+          "values": [{ "value": "<随机数字货号，同商品所有SKU相同>" }]
+        },
+        {
+          "complex_id": 0,
+          "id": 85,
+          "values": [{ "dictionary_value_id": 126745801, "value": "Нет бренда" }]
+        },
+        {
+          "complex_id": 0,
+          "id": 10096,
+          "values": [{ "dictionary_value_id": 61576, "value": "<颜色俄语名，dictionary_value_id来自Step4查询>" }]
+        },
+        {
+          "complex_id": 0,
+          "id": 23487,
+          "values": [{ "value": "Китай" }]
+        },
+        {
+          "complex_id": 0,
+          "id": 4389,
+          "values": [{ "value": "Китай" }]
+        }
+      ],
+      "description_category_id": 17028922,
+      "new_description_category_id": 0,
+      "color_image": "",
+      "complex_attributes": [],
+      "currency_code": "RUB",
+      "depth": 10,
+      "dimension_unit": "mm",
+      "height": 250,
+      "width": 150,
+      "images": [
+        "https://example.com/translated_image_2.jpg",
+        "https://example.com/translated_image_3.jpg",
+        "https://example.com/translated_image_4.jpg"
+      ],
+      "images360": [],
+      "name": "<俄语标题，≤500字符>",
+      "offer_id": "<1688的SKU_ID，≤50字符>",
+      "old_price": "",
+      "pdf_list": [],
+      "price": "1000",
+      "primary_image": "https://example.com/translated_image_1.jpg",
+      "type_id": 91565,
+      "vat": "0",
+      "weight": 100,
+      "weight_unit": "g"
+    }
+  ]
+}
