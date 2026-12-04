@@ -119,7 +119,7 @@
       },
       "requires": [
         "SPE_BASE_URL",
-        "SPE_TOKEN"
+        "SPE_API_KEY"
       ],
       "tags": [
         "ozon",
@@ -139,7 +139,7 @@
       },
       "requires": [
         "SPE_BASE_URL",
-        "SPE_TOKEN"
+        "SPE_API_KEY"
       ],
       "tags": [
         "ozon",
@@ -159,7 +159,7 @@
       },
       "requires": [
         "SPE_BASE_URL",
-        "SPE_TOKEN"
+        "SPE_API_KEY"
       ],
       "tags": [
         "ozon",
@@ -265,7 +265,7 @@
       },
       "requires": [
         "SPE_BASE_URL",
-        "SPE_TOKEN"
+        "SPE_API_KEY"
       ],
       "tags": [
         "ozon",
