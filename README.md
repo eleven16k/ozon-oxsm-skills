@@ -42,6 +42,55 @@ export SPE_API_KEY=sk_live_...     # X-API-Key，租户级、可撤销、可限�
 
 `linkpix-ozon-image` 另需 `QHKIT_TOKEN`。
 
+### SPE 服务密钥（`SPE_API_KEY`）怎么拿
+
+适用 `saas` 技能（`spe-product-image`、`ozon-listing-fission`、`ozon-frozen-card-color-fix`、`watermarking-spe-products`）；`public` 技能跳过这节，用自己的 `OZON_CLIENT_ID` / `OZON_API_KEY` 即可。
+
+1. 登录 SPE 网页（默认 `https://ozon.oxsm.gz.cn`）。
+2. 左侧菜单 **系统设置 → API密钥**，进入「服务密钥」页。这里列出已创建的密钥，显示备注、前缀、状态（活跃 / 已过期 / 已撤销）、创建/过期/最后使用时间与能力域标签。
+3. 点右上角 **+ 创建密钥**。
+4. 在「创建服务密钥」弹窗里填：
+   - **备注（谁在用）**：写清楚用途和机器，例如 `运营同学 MacBook 上的生图 skill`，日后好辨认和撤销。
+   - **能力域**：按用途勾选，不要无脑全选；界面默认勾 `ai.image`，「全选」会勾上所有具体域。
+   - **有效期（天）**：默认 90 天，到期后需重新颁发。
+5. 点 **创建**。页面会展示完整明文密钥，**只显示一次**；立刻复制，不要贴进对话、截图、日志或仓库。
+6. 在调用方（跑 skill 的机器 / Agent 环境）导出：
+
+   ```bash
+   export SPE_BASE_URL=https://ozon.oxsm.gz.cn
+   export SPE_API_KEY='sk_live_...'   # 粘贴刚复制的完整密钥，不是列表里的掩码前缀
+   ```
+
+   需要长期生效就写进 `~/.zshrc` 或 Agent 的环境注入配置，并收紧文件权限（`chmod 600`）。
+
+**能力域怎么勾**（名称与后端 `ServiceKeyScopes` 一致）：
+
+| 能力域 | 界面名称 | 用到它的技能 / 接口面 |
+|---|---|---|
+| `ai.image` | 生图/素材工坊 | `spe-product-image`、`watermarking-spe-products`；`/api/v1/ai/image`、`/api/v1/ai-image`、`/api/v1/studio` |
+| `ozon.products` | Ozon 商品与价格 | `ozon-listing-fission`、`ozon-frozen-card-color-fix`、`watermarking-spe-products`；`/api/v1/ozon/products`（商品 / 库存 / 上下架 / 价格） |
+| `ozon.stores` | Ozon 店铺 | 上述技能查店铺列表 `GET /api/v1/integration/ozon/stores` |
+| `source.draft` | 货源草稿 | `spe-product-image` 从草稿生图、`ozon-frozen-card-color-fix` 读货源；`/api/v1/source-products` |
+| `credit` | 积分 | 查积分余额 / 用量，生图类技能会用到；`/api/v1/credit`、`/api/v1/credits` |
+| `tenant` | 租户设置 | `spe-product-image` 读当前租户；`/api/v1/tenants` |
+| `pricing` | 定价 | `/api/v1/pricing`（当前技能库未直接用到，按需预留） |
+
+按技能的最小可用组合（按需取用，宁少勿多）：
+
+| 技能 | 建议勾选 |
+|---|---|
+| `spe-product-image` | `ai.image` + `credit` + `tenant`；走 `--draft` 时再加 `source.draft` |
+| `ozon-listing-fission` | `ozon.products` + `ozon.stores` |
+| `ozon-frozen-card-color-fix` | `ozon.products` + `ozon.stores`；需要 AI 图分析加 `ai.image`，读货源加 `source.draft` |
+| `watermarking-spe-products` | `ai.image` + `ozon.products` + `ozon.stores` |
+
+**日常维护**：
+
+- 密钥列表里可**轮换**（刷新图标：发新密钥并立刻作废旧的）或**撤销**（垃圾桶图标：立即失效）。轮换/重建后记得同步更新调用方环境变量。
+- 看到 `403 {"code":"FORBIDDEN","message":"该服务密钥没有访问此接口的能力域。"}`，说明该密钥缺对应 scope：回页面新建或轮换一把、补勾能力域即可，不要去改数据库或找管理员签 token。
+- `401` 多半是密钥过期 / 已撤销 / 明文没写对（比如误把列表里的掩码前缀当密钥）。
+- 能力域是框架层收口，**不等同于租户管理员权限的完整替代**；密钥仍然等同于该租户身份，按密码保管，别共享、别提交到 Git。
+
 ## scope 分档
 
 | scope | 含义 | 依赖 | 适合谁 |
