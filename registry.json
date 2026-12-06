@@ -1,7 +1,7 @@
 {
   "registry": "ozon-oxsm-skills",
-  "version": "0.1.2",
-  "updated": "2026-12-04",
+  "version": "0.1.3",
+  "updated": "2026-12-06",
   "description": "Ozon / OXSM 运营技能库。scope 决定谁能装：public=任何人（自带 Ozon Key）；saas=需要 SPE 后端账号的客户（走 API KEY）。授权统一走环境变量 API KEY，不含任何生产库 / SSH / 自签令牌路径。",
   "skills": [
     {
@@ -254,6 +254,28 @@
       "synced_at": "2026-12-04 07:39:24",
       "variant": "direct-key",
       "sourceOfTruth": "~/ai-plan/SPE/.agents/skills/<name>（SPE 仓库是源，改完跑 ./install.sh sync 同步进本库）"
+    },
+    {
+      "name": "ozon-product-tags",
+      "scope": "saas",
+      "summary": "给已上架 Ozon 商品批量补充/替换主题标签（属性 23171）：俄语标签生成 + SPE import 覆盖写入 + 审核后验证",
+      "source": {
+        "type": "path",
+        "path": "skills/ozon-product-tags"
+      },
+      "requires": [
+        "SPE_BASE_URL",
+        "SPE_API_KEY"
+      ],
+      "tags": [
+        "ozon",
+        "listing",
+        "tags",
+        "spe"
+      ],
+      "synced_from": "~/ai-plan/ozon-oxsm-skills/skills/ozon-product-tags",
+      "synced_at": "2026-12-06 12:20:00",
+      "variant": "direct-key"
     },
     {
       "name": "spe-product-image",

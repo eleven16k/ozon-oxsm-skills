@@ -2,6 +2,15 @@
 
 本文件记录**技能库**的变更；单个技能的变更记在该技能自己的 SKILL.md 与版本号里。
 
+## [0.1.3] - 2026-12-06
+
+### 新增
+- **`ozon-product-tags` 1.0.0**（saas）：给已上架 Ozon 商品批量补充/替换主题标签（属性 `23171`）。
+  - `scripts/ozon_tags.py` 五个子命令：`fetch`（读回商品构造 import JSON）/ `build`（生成标签方案，本地纯运算）/ `apply`（SPE import 覆盖写入，带 dry-run）/ `verify`（审核完成后才验证）/ `run`（一条龙）。
+  - 内置三套实跑验证过的俄语标签词库：`nightgown` / `pajama-set` / `generic`，每套 25 通用 + 5 类目 = 30 个；脚本强制校验格式（禁英文以防 `BR_hashtag_brand`）。
+  - 固化两条 2026-12-06 实测结论：①Ozon 官方 `attributes/update` 对 23171 写入无效，只能走 SPE import 整卡覆盖；②审核期间读属性会短暂丢标签，必须等全部 approved 后再验证。
+  - `references/tag-rules.md` 记录属性结构、格式规则、接口字段与两批 50 SKU 实跑数据。
+
 ## [0.1.2] - 2026-12-04
 
 ### 安全 / 开源清理

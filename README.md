@@ -2,7 +2,7 @@
 
 Ozon / OXSM 运营技能库 —— 给 Claude Code、ZCode、WorkBuddy 等 AI Agent 安装的**可复用技能包**。每个技能是一份 `SKILL.md`（提示词 + 工作流）+ 可选脚本，复制到 Agent 的技能目录即可使用。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Version](https://img.shields.io/badge/version-0.1.2-green) ![Skills](https://img.shields.io/badge/skills-12-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Version](https://img.shields.io/badge/version-0.1.3-green) ![Skills](https://img.shields.io/badge/skills-13-orange)
 
 - **覆盖 Ozon 运营全链路**：官方 API、铺货上架、库存、定价、利润账本、Listing 生成、AI 生图、水印、冻结卡修复、链接裂变。
 - **授权统一走 API KEY**：所有脚本只认环境变量凭证，租户身份由凭证自动识别；不含任何生产库直连、SSH 运维或自签令牌路径。
@@ -92,6 +92,7 @@ export SPE_API_KEY=sk_live_...     # X-API-Key，租户级、可撤销、可限�
 | `ozon-listing-fission` | `ozon.products` + `ozon.stores` |
 | `ozon-frozen-card-color-fix` | `ozon.products` + `ozon.stores`；需要 AI 图分析加 `ai.image`，读货源加 `source.draft` |
 | `watermarking-spe-products` | `ai.image` + `ozon.products` + `ozon.stores` |
+| `ozon-product-tags` | `ozon.products` |
 
 **日常维护**：
 
@@ -124,6 +125,7 @@ export SPE_API_KEY=sk_live_...     # X-API-Key，租户级、可撤销、可限�
 | saas | `spe-product-image` | SPE 自家生图：链接或上传图直出套图、板块可选、AI 套图工坊、上架 Ozon | `SPE_BASE_URL` `SPE_API_KEY` |
 | saas | `ozon-listing-fission` | 把出过单的链接裂变成新链接 | `SPE_BASE_URL` `SPE_API_KEY` |
 | saas | `ozon-frozen-card-color-fix` | 修复「不出售 / 未创建」冻结商品卡的颜色 | `SPE_BASE_URL` `SPE_API_KEY` |
+| saas | `ozon-product-tags` | 给已上架商品批量补充/替换主题标签（属性 23171），俄语标签生成 + 覆盖写入 + 审核后验证 | `SPE_BASE_URL` `SPE_API_KEY` |
 | saas | `watermarking-spe-products` | 给租户下 Ozon 店铺商品图加水印 | `SPE_BASE_URL` `SPE_API_KEY` |
 
 ★ = 第三方来源，分发时保留 `skill-card.md` / `_meta.json` 与作者信息（见[第三方署名](#第三方署名)）。

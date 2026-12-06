@@ -257,6 +257,7 @@ bash ~/.agents/skills/ozon-api/scripts/ozon-call.sh /v2/products/stocks --json '
 - `ozon-api` — 所有 Ozon Seller API 的端点目录与调用（**REQUIRED**）
 - `1688-distribution-ozon-stock` — 库存独立管理入口（Step 10 的等价替代）
 - `ozon-listing-gen` — Excel 批量文案生成（标题/描述/Tag）；铺货源为 Excel 批量清单时先走它，再进本技能上传
+- `ozon-product-tags` — 上架审核通过后，给商品批量补充「主题标签」（属性 23171）。本技能 Step 7 上传用的 `tmp/my_products.json` 可直接喂给它的 `build --import`，不必重新读回商品
 
 ---
 
